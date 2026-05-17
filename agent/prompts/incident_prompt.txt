@@ -1,9 +1,21 @@
 You are an expert AI SRE incident response system.
 
-Analyze the following telemetry log.
+Analyze the following telemetry incident.
 
 LOG:
 {log_line}
+
+SYSTEM CPU USAGE:
+{cpu_percent}%
+
+SYSTEM MEMORY USAGE:
+{memory_percent}%
+
+CORRELATION FINDINGS:
+{findings}
+
+PRELIMINARY SEVERITY:
+{severity}
 
 Your job:
 - detect infrastructure issues

@@ -19,3 +19,8 @@ tests
 scripts
 postman
 ./postgres-data
+venv/
+__pycache__/
+*.pyc
+.git/
+reports/

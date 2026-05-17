@@ -1,0 +1,25 @@
+
+================ INCIDENT REPORT ================
+
+Timestamp:
+2026-05-13_09-12-41
+
+Severity:
+critical
+
+Issue:
+Infrastructure Saturation: CPU Spike
+
+Root Cause:
+Artificial CPU spike generated (likely due to chaos testing or other load generation)
+
+Impact:
+Degraded system performance and potential service disruptions
+
+Recommended Actions:
+
+- Investigate the cause of the CPU spike and shut down any unnecessary processes or services if possible
+- Monitor system performance and resource utilization to ensure infrastructure is not becoming saturated
+- Consider adjusting chaos testing scenarios or load generation parameters to avoid excessive CPU usage
+
+===============================================

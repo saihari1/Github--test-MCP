@@ -11,13 +11,19 @@ load_dotenv()
 OLLAMA_URL = os.getenv("OLLAMA_URL")
 
 
-def load_prompt(log_line):
+def load_prompt(incident_data):
 
-    with open("prompts/incident_prompt.txt", "r") as file:
+    with open("agent/prompts/incident_prompt.txt", "r") as file:
 
         template = file.read()
 
-    return template.format(log_line=log_line)
+    return template.format(
+        log_line=incident_data["log"],
+        cpu_percent=incident_data["metrics"]["cpu_percent"],
+        memory_percent=incident_data["metrics"]["memory_percent"],
+        findings=incident_data["findings"],
+        severity=incident_data["severity"],
+    )
 
 
 def extract_json(text):
@@ -30,9 +36,9 @@ def extract_json(text):
     return None
 
 
-def analyze_log(log_line):
+def analyze_log(incident_data):
 
-    prompt = load_prompt(log_line)
+    prompt = load_prompt(incident_data)
 
     response = requests.post(
         OLLAMA_URL,
